@@ -259,18 +259,11 @@ details.more[open]>summary::after{transform:rotate(135deg)}
 .syn h2{font-size:clamp(1.4rem,2.5vw,2.1rem);line-height:1.65;letter-spacing:.02em}
 .syn .sbody{word-break:auto-phrase;text-wrap:balance;max-width:660px;margin:24px auto 0}
 .syn .sbody strong{color:var(--ink);font-weight:500}
-.flow{display:flex;justify-content:center;margin:clamp(48px,6vw,88px) auto 0}
-.fstep{flex:0 1 340px;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 clamp(28px,4vw,62px);mix-blend-mode:multiply}
-.fstep:nth-of-type(1){background:radial-gradient(circle at 35% 28%,#f3faf5,#cfe3d6)}
-.fstep:nth-of-type(3){background:radial-gradient(circle at 35% 28%,#f2f0fb,#dcd6ee);margin:0 -48px}
-.fstep:nth-of-type(5){background:radial-gradient(circle at 35% 28%,#fdf4f4,#f3d9d9)}
-.fk{font-weight:500;font-size:clamp(1.15rem,1.6vw,1.4rem);line-height:1.5;color:var(--hd)}
-.fw{font-family:var(--en);font-size:1.12rem;line-height:1.5;color:var(--tl);margin-bottom:12px}
-.fstep p{font-size:.9rem;line-height:1.9;text-align:left;color:#45434f}
-.farr{position:relative;z-index:2;flex:0 0 0;display:flex;align-items:center;justify-content:center;font-size:0}
-.farr::before{content:'';flex:0 0 40px;height:40px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 22h14M23.500 16.500 29 22l-5.500 5.500'/%3E%3C/svg%3E") center/40px no-repeat var(--soft)}
-.farr:nth-of-type(2)::before{transform:translateX(-24px)}
-.farr:nth-of-type(4)::before{transform:translateX(24px)}
+.venn{display:block;width:min(500px,100%);height:auto;margin:clamp(40px,5vw,72px) auto clamp(16px,2vw,32px);font-family:var(--maru);text-anchor:middle}
+.venn circle{fill-opacity:.62}
+.venn .vn{font-size:18px}
+.venn .vj{font-size:17px;font-weight:500}
+.venn .vc{font-size:25px;font-weight:500;fill:#2f5da6}
 .syn details.more{max-width:800px;margin-left:auto;margin-right:auto;text-align:left}
 .pend{text-align:center}
 .pend p{color:var(--hd);font-size:clamp(1.05rem,1.6vw,1.35rem);line-height:2;margin-bottom:32px;font-feature-settings:"palt"}
@@ -374,12 +367,6 @@ footer p{font-size:.86rem;line-height:2;padding-top:24px;border-top:1px solid rg
   .pvis{grid-template-columns:1fr}
   .plogobox .plogo{max-width:420px}
   .card .plogo{max-width:340px;margin:0 auto}
-  .flow{flex-direction:column;align-items:center}
-  .fstep{flex:none;width:min(290px,80vw);padding:0 42px}
-  .fstep:nth-of-type(3){margin:-26px 0}
-  .farr{height:0}
-  .farr:nth-of-type(2)::before{transform:translateY(-13px) rotate(90deg)}
-  .farr:nth-of-type(4)::before{transform:translateY(13px) rotate(90deg)}
   .scroll{display:none}
 }
 @media(max-width:680px){
@@ -651,13 +638,18 @@ footer p{font-size:.86rem;line-height:2;padding-top:24px;border-top:1px solid rg
       <div class="lbl c rv">Synergy</div>
       <h2 class="rv">3つのプロジェクトは、<span class="nw">ひとつの循環でつながる</span></h2>
       <p class="sbody rv">三つをつなぐ共通の根は<strong>「理解」</strong>。別々の事業ではなく、<strong>「結ぶ」という一つの行為の、それぞれの顔</strong>です。</p>
-      <div class="flow rv">
-        <div class="fstep"><span class="fk">知る</span><span class="fw">Note</span><p>自分のいのちと、人の中にある言葉にならない想いに目を向け、知る。</p></div>
-        <div class="farr">&#8594;</div>
-        <div class="fstep"><span class="fk">理解する</span><span class="fw">Space &amp; Gallery</span><p>支える人の隠れた弱さを、等身大のその人を、理解する。</p></div>
-        <div class="farr">&#8594;</div>
-        <div class="fstep"><span class="fk">結ぶ</span><span class="fw">You&amp;i 結</span><p>理解があって初めて、想いが交差する社会が結われていく。</p></div>
-      </div>
+      <svg class="venn rv" viewBox="0 0 390 370" role="img" aria-label="三つの円が重なる図。Spaceは仕組み、Galleryは場、Noteは知る機会。三つが重なる真ん中に「理解」がある。">
+        <defs>
+          <radialGradient id="vnS" cx=".35" cy=".28" r=".85"><stop stop-color="#e2dcf7"/><stop offset="1" stop-color="#b9aee2"/></radialGradient>
+          <radialGradient id="vnG" cx=".65" cy=".28" r=".85"><stop stop-color="#fadfdf"/><stop offset="1" stop-color="#e8acaf"/></radialGradient>
+          <radialGradient id="vnN" cx=".5" cy=".75" r=".85"><stop stop-color="#dbeee1"/><stop offset="1" stop-color="#a3cbb2"/></radialGradient>
+        </defs>
+        <circle cx="126" cy="125" r="124" fill="url(#vnS)"/><circle cx="264" cy="125" r="124" fill="url(#vnG)"/><circle cx="195" cy="245" r="124" fill="url(#vnN)"/>
+        <g fill="#5d4d8c"><text class="vn" x="80" y="98">Space</text><text class="vj" x="80" y="124">仕組み</text></g>
+        <g fill="#8f3f47"><text class="vn" x="310" y="98">Gallery</text><text class="vj" x="310" y="124">場</text></g>
+        <g fill="#3f7552"><text class="vn" x="195" y="296">Note</text><text class="vj" x="195" y="322">知る機会</text></g>
+        <text class="vc" x="195" y="174">理解</text>
+      </svg>
       <details class="more">
       <summary>三つのつながりをくわしく読む</summary>
       <div class="mbody">
